@@ -30,7 +30,7 @@ For the Telemetry Data Collection section done by Krece Hayes, the scope objecti
 ๏ Project and Class Lifecycle: Creation, modification, and deletion of Java projects and classes.
 ๏ Editor Interactions: Typing cadence, idle time, and frequency of edits.
 ๏ Compilation Events: Successful compilations vs. compilation errors (including error codes, messages, and affected line numbers).
-๏ Execution Events: Program runs, runtime exceptions, and console output summaries.
+๏ Execution Events: Program runs and runtime exceptions.
 
 For the Data Formatting, Export and Reporting section done by Ubayd Razack, the scope objectives were:
 ๏ Serialise all collected telemetry events into a well-structured, time-stamped JSON schema.
