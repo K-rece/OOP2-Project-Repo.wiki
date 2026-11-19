@@ -1,5 +1,3 @@
-#Setup
-
 ## Prerequisites
 
 - JDK 17 or newer, with JAVA_HOME set to the JDK folder
