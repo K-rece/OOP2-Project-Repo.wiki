@@ -11,7 +11,7 @@
 ```
 mvn install:install-file "-Dfile=C:\Program Files\BlueJ\lib\bluej.jar" "-DgroupId=org.bluej" "-DartifactId=bluej" "-Dversion=5.0" "-Dpackaging=jar"
 ```
-(If BlueJ is installed somewhere other than the location in this command, change the path to that verions's lib\bluej.jar)
+(If BlueJ is installed somewhere other than the location in this command, change the path to that version's lib\bluej.jar)
 
 3. If you use VS Code: press Ctrl+Shift+P and run Java: Clean Java Language Server Workspace, then restart.
 
@@ -22,13 +22,13 @@ mvn install:install-file "-Dfile=C:\Program Files\BlueJ\lib\bluej.jar" "-DgroupI
 mvn test
 ```
 
-2. To build and install the plugin, run:
+2. To build the plugin, run:
 
 ```
 mvn package
 ```
 
-3. After installing the plugin, copy **target/oop2-bluej-project-1.0.0.jar** into BlueJ's extensions folder which is located in:
+3. After building the plugin, copy **target/oop2-bluej-project-1.0.0.jar** into BlueJ's extensions folder which is located in:
 
 - Windows: **C:\Program Files\BlueJ\lib\extensions2**
 - macOS: **BlueJ.app/Contents/Resources/Java/extensions2**
