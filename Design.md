@@ -3,6 +3,7 @@ There are 5 main design patterns used throughout this project, which are: 1.) Ob
 1.) Observer
 
 The Observer design pattern consists of 3 classes and an interface. The 4 classes are: TelemetryObserver, TelemetryCollector, ActivityMonitor and SessionRecorder. The TelemetryObserver interface is the subscriber/observer, the TelemetryCollector class is the publisher and the ActivityMonitor and SessionRecorder classes all implement the TelemetryObserver interface making them concrete subscribers/observers.
+
 <img width="412" height="96" alt="1 1" src="https://github.com/user-attachments/assets/69f5b1b5-d84e-4035-97a4-56cd7a28bdc5" />
 
 Fig. 1.1 – First Observer Code Snippet
