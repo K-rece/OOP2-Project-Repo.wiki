@@ -2,12 +2,12 @@ There are 5 main design patterns used throughout this project, which are: 1.) Ob
 
 1.) Observer
 
-The Observer design pattern consists of 4 classes and an interface. The 5 classes are: TelemetryObserver, TelemetryCollector, EventStore, ActivityMonitor and SessionRecorder. The TelemetryObserver interface is the subscriber/observer, the TelemetryCollector class is the publisher and the EventStore, ActivityMonitor and SessionRecorder classes all implement the TelemetryObserver interface making them concrete subscribers/observers.
+The Observer design pattern consists of 3 classes and an interface. The 4 classes are: TelemetryObserver, TelemetryCollector, ActivityMonitor and SessionRecorder. The TelemetryObserver interface is the subscriber/observer, the TelemetryCollector class is the publisher and the ActivityMonitor and SessionRecorder classes all implement the TelemetryObserver interface making them concrete subscribers/observers.
 <img width="412" height="96" alt="1 1" src="https://github.com/user-attachments/assets/69f5b1b5-d84e-4035-97a4-56cd7a28bdc5" />
 
 Fig. 1.1 – First Observer Code Snippet
 
-This is the subscriber/observer, which contains a single method onEvent(TelemtryEvent event). This method takes a TelemetryEvent parameter which allows the publisher to pass details of an event to subscribers. Consequently, subscribers can utilize event details given and perform various actions on the event in response to notifications from the publisher.
+This is the subscriber/observer, which contains a single method onEvent(TelemetryEvent event). This method takes a TelemetryEvent parameter which allows the publisher to pass details of an event to subscribers. Consequently, subscribers can utilize event details given and perform various actions on the event in response to notifications from the publisher.
  
 <img width="692" height="400" alt="1 2" src="https://github.com/user-attachments/assets/12ae0102-a2c8-4e53-97d6-84568bc8bfdf" />
 
@@ -23,7 +23,7 @@ The actual subscription to the publisher from the concrete classes occurs in the
 
 Benefits:
 
-Using the Observer design pattern in this project had many benefits. The main ones are: 1.) It allows loose coupling throughout the system which allows the publisher to broadcast to numerous subscribers without depending on their individual implementations. 2.) It provides clear separation of responsibilities and improves extensibility. This is because new functionality can be added as subscribers, each performing different tasks, without modifying the TelemetryEvent class. 3.) It also provides a central location for distributing telemetry events making event management simpler.
+Using the Observer design pattern in this project had many benefits. The main ones are: 1.) It allows loose coupling throughout the system which allows the publisher to broadcast to numerous subscribers without depending on their individual implementations. 2.) It provides clear separation of responsibilities and improves extensibility. This is because new functionality can be added as subscribers, each performing different tasks, without modifying the TelemetryCollector class. 3.) It also provides a central location for distributing telemetry events making event management simpler.
 
 <img width="800" height="648" alt="observerpattern - reduced" src="https://github.com/user-attachments/assets/d3ba1e89-4d25-4aea-8c34-d47888cd22f1" />
 
@@ -48,7 +48,7 @@ The benefits of using the Adapter design pattern are: 1.) It allows compatibilit
 Fig. 2.2 – Project’s Adapter Design Pattern Class Diagram
 
 
-3.)Factory
+3.) Factory
 
 The Factory design pattern in our project consists of 2 classes which are the TelemetryEventFactory class and the TelemetryEvent class. This allows us to create many different types of telemetry events based on what the student does in BlueJ without having to manually create TelemetryEvent objects throughout the code. Instead, the TelemetryEventFactory class is used as the center for telemetry event creation.
 
@@ -66,12 +66,12 @@ Fig. 3.2 – Second Factory Code Snippet
 
 Benefits:
 
-The benefits of using the Factory design pattern are: 1.) It creates a central location for TelementryEvent objects to be created, which prevents duplicated events creation code throughout the project and 2.) It simplifies client code for Adapter classes. The Adapter classes simply just call the factory methods without knowing the internal details of how telemetry events are constructed.
+The benefits of using the Factory design pattern are: 1.) It creates a central location for TelemetryEvent objects to be created, which prevents duplicated events creation code throughout the project and 2.) It simplifies client code for Adapter classes. The Adapter classes simply just call the factory methods without knowing the internal details of how telemetry events are constructed.
 
 
 4.) Strategy
 
-The strategy design pattern in this project consists of 3 classes which are: 1.)EventSerilaiser – this is the strategy interface, 2.) JsonEventSerialiser – this is the concrete strategy and 3.)JsonReportExporter – this is the Context. Here is how it works, the JsonReportExporter class maintains a reference to the JsonEventSerialiser class and communicates with this object only through the EventSerialiser (strategy) interface.
+The strategy design pattern in this project consists of 3 classes which are: 1.)EventSerialiser – this is the strategy interface, 2.) JsonEventSerialiser – this is the concrete strategy and 3.)JsonReportExporter – this is the Context. Here is how it works, the JsonReportExporter class maintains a reference to the JsonEventSerialiser class and communicates with this object only through the EventSerialiser (strategy) interface.
  
 <img width="551" height="326" alt="4 1" src="https://github.com/user-attachments/assets/e36c4737-bc5b-4e18-98f9-84bd62c59f11" />
 
@@ -83,7 +83,7 @@ This is shown in Fig. 4.1 above. The JsonReportExporter class then calls the ser
  
 Fig. 4.2 – Second Strategy Code Snippet
 
-This is seen in line 31 – serialiser.serialise(…) in Fig. 4.2. Lastly, the TelemetryExtension class creates a JsonEventSerialiser object and passes it to the JsonReportExporter class as shown in Fig 4.3 below. This then allows the TelemetyExtension class to replace the strategy associated with the JsonReportExporter class at runtime.
+This is seen in line 31 – serialiser.serialise(…) in Fig. 4.2. Lastly, the TelemetryExtension class creates a JsonEventSerialiser object and passes it to the JsonReportExporter class as shown in Fig 4.3 below. This then allows the TelemetryExtension class to replace the strategy associated with the JsonReportExporter class at runtime.
 
 <img width="557" height="60" alt="4 3" src="https://github.com/user-attachments/assets/7ee8f1b7-c1d9-4030-8eff-045eb72d9641" />
 
@@ -106,7 +106,7 @@ The Template Method Pattern consists of 3 classes in the project which are: 1.) 
 
 Fig. 5.1 – First Template Code Snippet 
 
-However, the actually implementation of writing the report differs and is decided by the subclasses of the ReportExporter abstract class. Therefore, both the PdfReportExporter and JsonReportExporter override the inherited write() method and provide their own implementations of the method in their respective classes. As shown in pictures Fig. 5.2 and 5.3 below.
+However, the actual implementation of writing the report differs and is decided by the subclasses of the ReportExporter abstract class. Therefore, both the PdfReportExporter and JsonReportExporter override the inherited write() method and provide their own implementations of the method in their respective classes. As shown in pictures Fig. 5.2 and 5.3 below.
 
 <img width="857" height="419" alt="5 2" src="https://github.com/user-attachments/assets/917a7ec0-623e-4c61-926e-75346b2e5a8d" />
 
