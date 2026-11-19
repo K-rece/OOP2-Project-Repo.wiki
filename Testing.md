@@ -30,7 +30,7 @@ The plugin is tested with JUnit test classes. The tests check the plugin's own l
 
 ## Manual Testing
 
-The plugin was installed in BlueJ and these were checked by hand:
+The plugin was installed in BlueJ and these were manually checked:
  
 - **Correct Compile counts:** compiling twice successfully and once with an error gives 2 successful and 1 failed compile in the report. An earlier version also counted BlueJ's own background compiles, which was fixed by counting only compiles the user starts
 - **Errors:** compile errors appear in the JSON with the file, line number and message, and in the PDF's error table
