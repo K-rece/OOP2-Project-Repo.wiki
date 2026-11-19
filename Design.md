@@ -1,4 +1,3 @@
-Design Patterns 
 There are 5 main design patterns used throughout this project, which are: 1.) Observer, 2.) Adapter, 3.) Factory, 4.) Strategy and 5.) Template Method. In this section, we will identify where exactly the design patterns are used in the code and the benefits of using these patterns.
 
 1.) Observer
