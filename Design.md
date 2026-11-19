@@ -127,6 +127,7 @@ Fig 5.4 – Project’s Template Method Design Pattern Class Diagram
 
 
 Fig. 6 – Complete Project’s Class Diagram
+(For the full image please navigate to the diagrams folder)
 
 <img width="1176" height="541" alt="Complete Class Diagram - reduced" src="https://github.com/user-attachments/assets/1a6caf64-e062-4129-a59a-dec174b89442" />
 
